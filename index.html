@@ -1173,59 +1173,109 @@ window.RWP = window.RWP || {};
   const chips = zap.querySelector("[data-zap-chips]"), status = zap.querySelector("[data-zap-status]");
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Perfis de segmento: textos especificos para cada tipo de negocio */
+  /* Perfis de segmento: textos especificos para cada tipo de negocio.
+     A ordem importa: os mais especificos vem primeiro (oficina antes de clinica, pet antes de loja). */
   const PERFIS = {
+    oficina: {seg:"oficina", art:"a", cli:"clientes", cli1:"cliente",
+      exact:["oficina","oficina mecanica","mecanica"], re:/\b(?:oficina|mecanic|auto ?pecas|autopecas|auto center|funilaria|lava ?jato|automotiv|borracharia|veiculo)|\b(?:carro|carros|moto|motos|pneu|pneus)\b/,
+      ex:"orçamentos, lembretes de revisão, avaliações no Google e retorno de clientes", at:"orçamentos, agendamentos e avisos de serviço pronto", co:"posts de serviço, antes e depois e anúncios",
+      funil:"da busca no Google ao carro na oficina", gmn:"serviços, fotos da oficina e avaliações",
+      c1:"Você posta serviço feito e promoção, mas não sabe se isso traz carro novo para a oficina. No fim do mês, o Instagram não vira orçamento aprovado.",
+      c2:"O cliente pede orçamento no WhatsApp, a resposta demora, e ele leva o carro para outra oficina. E quem já fez o serviço só volta quando o problema aparece de novo.",
+      c3:"Orçamento, agenda, aviso de revisão, posts e anúncios, tudo na mão. A hora de quem dirige a oficina vale dinheiro e está sendo gasta no que a IA faz melhor."},
+    pet: {seg:"pet shop", art:"o", cli:"clientes", cli1:"cliente",
+      exact:["pet shop","petshop","pet","banho e tosa"], re:/\b(?:petshop|banho e tosa|tosa|veterin|adestr|racao|cachorro|canil|gatil)|\b(?:pet|pets|gato|gatos)\b/,
+      ex:"agendamento de banho e tosa, lembretes de vacina, promoções e fidelização de tutores", at:"agendamentos, dúvidas e pedidos", co:"posts de pets, Reels e anúncios",
+      funil:"do Instagram ao banho e tosa agendado", gmn:"serviços, fotos dos pets e avaliações",
+      c1:"Você posta os pets fofos e as promoções, mas não sabe se isso traz cliente novo. No fim do mês, as curtidas não viram banho e tosa agendado.",
+      c2:"O tutor pergunta preço e horário no WhatsApp, a resposta demora, e ele leva o pet para outro lugar. E quem já veio uma vez nem sempre volta no mês seguinte.",
+      c3:"Agenda, lembretes de vacina, posts, promoções e anúncios, tudo na mão. A hora de quem dirige o pet shop vale dinheiro e está sendo gasta no que a IA faz melhor."},
+    otica: {seg:"ótica", art:"a", cli:"clientes", cli1:"cliente",
+      exact:["otica","optica","oculos"], re:/\b(?:otica|optica|oculos|optometr)|\b(?:lente|lentes)\b/,
+      ex:"atendimento, orçamento de óculos, vitrine no Instagram e retorno para troca de lentes", at:"atendimento, orçamentos e retorno de clientes", co:"posts de armações, Reels e anúncios",
+      funil:"da vitrine ao óculos vendido", gmn:"fotos da loja, horários e avaliações",
+      c1:"Você posta as armações novas, mas não sabe se isso traz cliente para a loja. No fim do mês, as curtidas não viram venda de óculos.",
+      c2:"O cliente pergunta preço e prazo no WhatsApp, a resposta demora, e ele compra em outra ótica. E quem já comprou raramente volta na hora de trocar a lente.",
+      c3:"Atendimento, orçamento, posts, promoções e anúncios, tudo na mão. A hora de quem dirige a ótica vale dinheiro e está sendo gasta no que a IA faz melhor."},
+    obra: {seg:"construtora", art:"a", cli:"clientes", cli1:"cliente",
+      exact:["construtora","construcao","reforma","reformas","construcao e reformas","construcao civil"], re:/\b(?:construtor|construc|reform|empreit|marcen|serralh|marmor|pedreir|eletricist|encanad|pintur|gesso|vidracar|instalac)|\b(?:obra|obras)\b/,
+      ex:"orçamentos, propostas, acompanhamento de obra e portfólio de projetos", at:"orçamentos, visitas e acompanhamento de obra", co:"posts de obra pronta, antes e depois e anúncios",
+      funil:"do orçamento ao contrato assinado", gmn:"serviços, fotos de obras e avaliações",
+      c1:"Você posta obra pronta e antes e depois, mas não sabe se isso traz cliente para o próximo orçamento. No fim do mês, o Instagram não vira contrato.",
+      c2:"O cliente pede orçamento, você demora a montar a proposta, e ele fecha com outra empresa. E quem já contratou raramente indica.",
+      c3:"Orçamento, proposta, follow-up, posts e planilha de obra, tudo na mão. A hora de quem dirige a construtora vale dinheiro e está sendo gasta no que a IA faz melhor."},
+    turismo: {seg:"pousada", art:"a", cli:"clientes", cli1:"cliente",
+      exact:["pousada"], re:/\b(?:pousada|hotel|hostel|turism|viage|passeio|hospedag|airbnb|temporada)/,
+      ex:"reservas, respostas rápidas a dúvidas, avaliações e retorno de hóspedes", at:"reservas, dúvidas e envio de orçamentos", co:"posts de destino, Reels e anúncios",
+      funil:"da busca à reserva confirmada", gmn:"fotos, preços e avaliações de hóspedes",
+      c1:"Você posta fotos lindas e promoções, mas não sabe se isso traz reserva. No fim do mês, o Instagram não vira hospedagem fechada.",
+      c2:"O cliente pergunta preço e disponibilidade no WhatsApp, a resposta demora, e ele reserva em outro lugar. E quem já se hospedou raramente volta sem um convite.",
+      c3:"Reservas, respostas, posts, promoções e anúncios, tudo na mão. A hora de quem dirige a pousada vale dinheiro e está sendo gasta no que a IA faz melhor."},
+    educ: {seg:"escola", art:"a", cli:"alunos", cli1:"aluno",
+      exact:["escola","curso","cursos","escola ou cursos"], re:/\b(?:escola|idioma|ingles|espanhol|professor|infoproduto|mentoria|colegio|faculdade|ensino|autoescola|reforco escolar|creche)|\b(?:curso|cursos|aula|aulas)\b/,
+      ex:"matrículas, material de aula, retenção de alunos e conteúdo", at:"matrículas, dúvidas e cobranças", co:"posts, Reels e anúncios de aula experimental",
+      funil:"da aula experimental à matrícula", gmn:"cursos, fotos e avaliações de alunos",
+      c1:"Você posta dicas e bastidores das aulas, mas não sabe se isso traz aluno novo. No fim do mês, o Instagram não vira matrícula.",
+      c2:"O interessado pergunta valor e horário no WhatsApp, a resposta demora, e ele se matricula em outro lugar. E o aluno que já entrou some depois de alguns meses.",
+      c3:"Matrícula, cobrança, material de aula, posts e anúncios, tudo na mão. A hora de quem dirige a escola vale dinheiro e está sendo gasta no que a IA faz melhor."},
+    mercado: {seg:"comércio", art:"o", cli:"clientes", cli1:"cliente",
+      exact:["mercado","mercadinho","comercio","comercio local","mercado ou comercio local"], re:/\b(?:mercadinho|supermercado|minimercado|mercearia|farmaci|drogaria|papelar|florist|floricult|hortifruti|acougue|conveni|emporio|armarinho|variedades|atacad|distribuidor)/,
+      ex:"promoções da semana, atendimento no WhatsApp, entrega e fidelização de clientes", at:"pedidos, dúvidas e entregas", co:"posts de oferta, Reels e anúncios",
+      funil:"do Instagram ao pedido no WhatsApp", gmn:"horários, fotos e avaliações",
+      c1:"Você posta a oferta do dia, mas não sabe se isso traz cliente para a loja. No fim do mês, o movimento do Instagram não vira venda no caixa.",
+      c2:"O cliente pergunta preço e se tem entrega no WhatsApp, a resposta demora, e ele compra no concorrente. E quem já comprou raramente volta só por voltar.",
+      c3:"Promoção, pedidos, entregas, posts e anúncios, tudo na mão. A hora de quem dirige o comércio vale dinheiro e está sendo gasta no que a IA faz melhor."},
     rest: {seg:"restaurante", art:"o", cli:"clientes", cli1:"cliente",
-      exact:["restaurante"], re:/restaurante|pizzaria|lanchonete|hamburguer|padaria|cafeteria|cafe|doceria|confeitaria|marmita|delivery|acai|sorveteria|buffet|bar de|boteco/,
+      exact:["restaurante"], re:/\b(?:restaurante|pizzari|lanchonete|hamburguer|padaria|cafe|doceria|confeitaria|marmit|delivery|acai|sorveteria|buffet|boteco|churrasc|comida|culinaria|salgad)|\b(?:bar|doce|doces|bolo|bolos)\b/,
       ex:"cardápio digital, pedidos pelo WhatsApp, promoções e fidelização de clientes", at:"pedidos, dúvidas e reservas", co:"posts de prato, Reels e anúncios",
       funil:"do Instagram ao pedido", gmn:"cardápio, fotos e avaliações",
       c1:"Você posta o prato do dia e o cardápio, mas não sabe se isso enche o salão ou o delivery. No fim do mês, o movimento do Instagram não vira mesa ocupada.",
       c2:"O cliente pergunta no WhatsApp se tem mesa, qual é o cardápio ou o preço do delivery, você responde tarde, e ele pede em outro lugar. E quem já comeu aí raramente volta sem um empurrãozinho.",
       c3:"Cardápio, promoções, posts, reservas, anúncios e planilha de custo, tudo na mão. A hora de quem dirige o restaurante vale dinheiro e está sendo gasta no que a IA faz melhor."},
     clin: {seg:"clínica", art:"a", cli:"pacientes", cli1:"paciente",
-      exact:["clinica","consultorio"], re:/clinica|consultorio|dentista|odonto|psicolog|medic|fisio|nutri|veterin|estetica|dermato|terapia|saude/,
+      exact:["clinica","consultorio"], re:/\b(?:clinica|consultorio|dentist|odonto|psicolog|medic|fisio|nutri|estetica|dermato|terapia|saude|psiquiatr|ortoped|oftalm|podolog|fonoaudi|quiropr|massag|laboratorio|hospital)|\b(?:dr|dra)\b/,
       ex:"agendamentos, retorno de pacientes, Google Meu Negócio e conteúdo", at:"agendamentos, dúvidas e retorno de pacientes", co:"posts, Reels e anúncios",
       funil:"da busca no Google ao agendamento", gmn:"horários, fotos e avaliações de pacientes",
       c1:"Você posta dicas de saúde e bastidores, mas não sabe se isso traz paciente novo. No fim do mês, o Instagram não vira agenda cheia.",
       c2:"O paciente pergunta valor e horário no WhatsApp, a resposta demora, e ele marca em outra clínica. E quem já foi atendido some depois da primeira consulta.",
       c3:"Agenda, lembretes, posts, respostas e anúncios, tudo na mão. A hora de quem atende vale dinheiro e está sendo gasta no que a IA faz melhor."},
-    loja: {seg:"loja de roupas", art:"a", cli:"clientes", cli1:"cliente",
-      exact:["loja de roupas","loja de roupa","loja de moda","boutique"], re:/loja|boutique|moda|roupa|calcado|joia|joalheria|presente|acessorio|semijoia/,
-      ex:"fotos e descrições de produto, vitrine no Instagram, atendimento e promoções", at:"atendimento, pedidos e trocas", co:"posts de coleção, Reels e anúncios",
-      funil:"da vitrine à compra", gmn:"fotos da loja, horários e avaliações",
-      c1:"Você posta a coleção nova, mas não sabe se isso traz cliente para a loja ou para o site. No fim do mês, as curtidas não viram venda.",
-      c2:"A cliente pergunta tamanho, preço e prazo no direct ou no WhatsApp, a resposta demora, e ela compra em outra loja. E quem já comprou raramente volta.",
-      c3:"Foto, descrição de produto, post, promoção, anúncio e controle de estoque, tudo na mão. A hora de quem dirige a loja vale dinheiro e está sendo gasta no que a IA faz melhor."},
     salao: {seg:"salão de beleza", art:"o", cli:"clientes", cli1:"cliente",
-      exact:["salao de beleza","salao","estudio de beleza"], re:/salao|barbearia|cabelei|unha|manicure|beleza|sobrancelha|maquiagem|depila|\bspa\b/,
+      exact:["salao de beleza","salao","estudio de beleza"], re:/\b(?:salao|barbearia|barbeiro|cabelei|unha|manicure|beleza|sobrancelha|maquiagem|depila|cilios|esmalteria)|\b(?:spa)\b/,
       ex:"agenda, lembretes, antes e depois, indicações e promoções", at:"agendamentos, dúvidas e remarcações", co:"posts de antes e depois, Reels e anúncios",
       funil:"do Instagram à agenda cheia", gmn:"fotos de trabalhos, preços e avaliações",
       c1:"Você posta o antes e depois, mas não sabe se isso enche a agenda. No fim do mês, o Instagram bonito não vira horário marcado.",
       c2:"A cliente pergunta preço e horário no WhatsApp, a resposta demora, e ela marca em outro salão. E quem já veio some depois do primeiro atendimento.",
       c3:"Agenda, remarcações, posts, promoções e lembretes, tudo na mão. A hora de quem dirige o salão vale dinheiro e está sendo gasta no que a IA faz melhor."},
-    escr: {seg:"escritório", art:"o", cli:"clientes", cli1:"cliente",
-      exact:["escritorio","escritorio de advocacia","escritorio de contabilidade","advocacia","contabilidade"], re:/advoca|advogad|contab|escritorio|imobili|corretor|arquitet|engenhar|despachante|seguro/,
-      ex:"propostas, conteúdo de autoridade, prospecção e follow-up", at:"propostas, reuniões e follow-up", co:"conteúdo de autoridade e anúncios",
-      funil:"da indicação ao contrato fechado", gmn:"áreas de atuação, fotos e avaliações",
-      c1:"Você posta conteúdo técnico, mas não sabe se isso atrai o cliente certo. No fim do mês, a audiência não vira contrato.",
-      c2:"O potencial cliente pede um orçamento, você demora a montar a proposta, e ele fecha com outro escritório. E o cliente que já fechou raramente indica.",
-      c3:"Proposta, follow-up, post, relatório e planilha, tudo na mão. A hora de quem dirige o escritório vale dinheiro e está sendo gasta no que a IA faz melhor."},
     acad: {seg:"academia", art:"a", cli:"alunos", cli1:"aluno",
-      exact:["academia"], re:/academia|crossfit|pilates|treino|personal|yoga|esporte|escola|curso|aulas|danca|luta/,
+      exact:["academia"], re:/\b(?:academia|crossfit|pilates|treino|yoga|danca|luta|musculacao|natacao|funcional|boxe|jiu|muay|karate|esporte|fitness)|\b(?:personal)\b/,
       ex:"matrículas, aula experimental, retenção de alunos e conteúdo", at:"matrículas, dúvidas e cobranças", co:"posts, Reels e anúncios de aula experimental",
       funil:"da aula experimental à matrícula", gmn:"horários, fotos e avaliações de alunos",
       c1:"Você posta treino e resultado, mas não sabe se isso traz aluno novo. No fim do mês, o Instagram não vira matrícula.",
       c2:"O interessado pergunta plano e horário no WhatsApp, a resposta demora, e ele se matricula em outro lugar. E o aluno que já entrou some depois de alguns meses.",
       c3:"Matrícula, cobrança, posts, aula experimental e anúncio, tudo na mão. A hora de quem dirige a academia vale dinheiro e está sendo gasta no que a IA faz melhor."},
+    escr: {seg:"escritório", art:"o", cli:"clientes", cli1:"cliente",
+      exact:["escritorio","escritorio de advocacia","escritorio de contabilidade","advocacia","contabilidade"], re:/\b(?:advoca|advogad|contab|escritorio|imobili|corretor|arquitet|engenhar|despachante|seguro|cartorio|juridic|perit)/,
+      ex:"propostas, conteúdo de autoridade, prospecção e follow-up", at:"propostas, reuniões e follow-up", co:"conteúdo de autoridade e anúncios",
+      funil:"da indicação ao contrato fechado", gmn:"áreas de atuação, fotos e avaliações",
+      c1:"Você posta conteúdo técnico, mas não sabe se isso atrai o cliente certo. No fim do mês, a audiência não vira contrato.",
+      c2:"O potencial cliente pede um orçamento, você demora a montar a proposta, e ele fecha com outro escritório. E o cliente que já fechou raramente indica.",
+      c3:"Proposta, follow-up, post, relatório e planilha, tudo na mão. A hora de quem dirige o escritório vale dinheiro e está sendo gasta no que a IA faz melhor."},
     ecom: {seg:"e-commerce", art:"o", cli:"clientes", cli1:"cliente",
-      exact:["e-commerce","ecommerce","loja virtual","loja online"], re:/e-?commerce|loja virtual|loja online|dropshipping|marketplace|shopify|nuvemshop|tray/,
+      exact:["e-commerce","ecommerce","loja virtual","loja online"], re:/\b(?:e-?commerce|loja virtual|loja online|dropshipping|marketplace|shopify|nuvemshop|tray|mercado livre|shopee)/,
       ex:"descrições de produto, carrinho abandonado, atendimento e anúncios", at:"atendimento, pedidos e pós-venda", co:"posts, anúncios e fichas de produto",
       funil:"do anúncio ao pedido pago", gmn:"produtos, fotos e avaliações",
       c1:"Você posta produto, mas não sabe se isso traz visita que compra. No fim do mês, o tráfego não vira pedido.",
       c2:"O cliente pergunta prazo e frete, você responde tarde, e ele abandona o carrinho. E quem já comprou raramente volta.",
       c3:"Descrição de produto, posts, anúncios, atendimento e planilha de pedidos, tudo na mão. A hora de quem dirige o e-commerce vale dinheiro e está sendo gasta no que a IA faz melhor."},
+    loja: {seg:"loja de roupas", art:"a", cli:"clientes", cli1:"cliente",
+      exact:["loja de roupas","loja de roupa","loja de moda","boutique"], re:/\b(?:loja|boutique|moda|roupa|calcado|joia|joalheria|presente|acessorio|semijoia|brecho|lingerie|perfum|cosmetic|bijuteria|sapato|bolsa|vestuario|confec)/,
+      ex:"fotos e descrições de produto, vitrine no Instagram, atendimento e promoções", at:"atendimento, pedidos e trocas", co:"posts de coleção, Reels e anúncios",
+      funil:"da vitrine à compra", gmn:"fotos da loja, horários e avaliações",
+      c1:"Você posta a coleção nova, mas não sabe se isso traz cliente para a loja ou para o site. No fim do mês, as curtidas não viram venda.",
+      c2:"A cliente pergunta tamanho, preço e prazo no direct ou no WhatsApp, a resposta demora, e ela compra em outra loja. E quem já comprou raramente volta.",
+      c3:"Foto, descrição de produto, post, promoção, anúncio e controle de estoque, tudo na mão. A hora de quem dirige a loja vale dinheiro e está sendo gasta no que a IA faz melhor."},
     cons: {seg:"consultoria", art:"a", cli:"clientes", cli1:"cliente",
-      exact:["consultoria"], re:/consultor|agencia|freelanc|coach|mentor|servico|assessoria|designer|fotograf|treinamento/,
+      exact:["consultoria"], re:/\b(?:consultor|agencia|freelanc|coach|mentor|servico|assessoria|designer|fotograf|treinamento|marketing|software|tecnologia|representante|vendedor|autonomo|produtora|video)/,
       ex:"propostas, prospecção, conteúdo de autoridade e follow-up", at:"propostas, reuniões e follow-up", co:"conteúdo de autoridade e anúncios",
       funil:"do primeiro contato ao fechamento", gmn:"serviços, fotos e avaliações",
       c1:"Você posta conteúdo, mas não sabe se isso atrai o cliente certo. No fim do mês, a audiência não vira proposta aceita.",
@@ -1234,10 +1284,16 @@ window.RWP = window.RWP || {};
   };
   const GEN = {cli:"clientes", cli1:"cliente", ex:"atendimento, orçamentos, conteúdo e anúncios", at:"atendimento, orçamentos e pós-venda", co:"conteúdo e anúncios",
     funil:"do primeiro contato à venda", gmn:"fotos, horários e avaliações"};
-  const CHIPS = [["Restaurante","rest"],["Clínica ou consultório","clin"],["Loja de roupas","loja"],["Salão de beleza","salao"],["Advocacia ou contabilidade","escr"],["Academia","acad"],["E-commerce","ecom"],["Consultoria ou serviços","cons"]];
+  const CHIPS = [["Restaurante","rest"],["Clínica ou consultório","clin"],["Loja de roupas","loja"],["Salão de beleza","salao"],["Advocacia ou contabilidade","escr"],["Academia","acad"],["E-commerce","ecom"],["Consultoria ou serviços","cons"],["Pet shop","pet"],["Oficina","oficina"],["Construção e reformas","obra"],["Escola ou cursos","educ"]];
+
+  /* genero de substantivos comuns: deixa o texto certo ("a sua pizzaria", "o seu pet shop") */
+  const FEM = "loja otica clinica escola oficina padaria pizzaria barbearia academia construtora imobiliaria farmacia pousada agencia empresa marcenaria confeitaria doceria lanchonete cafeteria sorveteria papelaria floricultura hamburgueria churrascaria distribuidora transportadora produtora grafica autoescola lavanderia creche boutique consultoria advocacia contabilidade assessoria serralheria marmoraria drogaria mercearia vidracaria hospedagem".split(" ");
+  const MASC = "restaurante bar salao estudio escritorio consultorio mercado mercadinho supermercado acougue buffet hotel hostel atelie comercio espaco instituto curso colegio pet petshop centro laboratorio hortifruti emporio negocio".split(" ");
+  /* palavras que a pessoa costuma escrever antes do segmento: "sou dono de uma pizzaria" */
+  const STOP = "eu sou tenho trabalho trabalhando atuo vendo minha meu uma um a o as os de da do na no em com como dono dona proprietario proprietaria tocar".split(" ");
 
   const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
-  const norm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9\- ]/g, " ").replace(/\s+/g, " ").trim();
+  const norm = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\- ]/g, " ").replace(/\s+/g, " ").trim();
   const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 120) : ms));
   const all = q => document.querySelectorAll(q);
 
@@ -1245,9 +1301,25 @@ window.RWP = window.RWP || {};
   function resolver(tipo, v){
     if (tipo === "chip"){ const p = PERFIS[v]; return {p: p, seg: p.seg, art: p.art}; }
     const txt = v.toLowerCase().trim(), n = norm(txt);
-    for (const k in PERFIS) if (PERFIS[k].exact.indexOf(n) >= 0) return {p: PERFIS[k], seg: PERFIS[k].seg, art: PERFIS[k].art};
-    for (const k in PERFIS) if (PERFIS[k].re.test(n)) return {p: PERFIS[k], seg: txt, art: null};
-    return {p: GEN, seg: txt, art: null};
+    let w = txt.split(/\s+/).filter(Boolean);
+    while (w.length > 1 && STOP.indexOf(norm(w[0])) >= 0) w.shift();
+    const core = w.join(" "), nc = norm(core), first = norm(w[0] || "");
+    const gen = FEM.indexOf(first) >= 0 ? "a" : (MASC.indexOf(first) >= 0 ? "o" : null);
+    let prof = null;
+    for (const k in PERFIS) if (PERFIS[k].exact.indexOf(n) >= 0 || PERFIS[k].exact.indexOf(nc) >= 0){ prof = PERFIS[k]; break; }
+    if (prof) return {p: prof, seg: prof.seg, art: prof.art};
+    for (const k in PERFIS) if (PERFIS[k].re.test(n)){ prof = PERFIS[k]; break; }
+    const curto = w.length <= 4;
+    if (prof){
+      if (gen && curto) return {p: prof, seg: core, art: gen};
+      /* profissoes de saude e de escritorio: "a sua clinica", "o seu escritorio" */
+      if (curto && (prof === PERFIS.clin || prof === PERFIS.escr)) return {p: prof, seg: prof.seg, art: prof.art};
+      if (curto) return {p: prof, seg: core, art: null};
+      return {p: prof, seg: prof.seg, art: prof.art};
+    }
+    if (gen && curto) return {p: GEN, seg: core, art: gen};
+    if (curto && core) return {p: GEN, seg: core, art: null};
+    return {p: GEN, seg: "negócio", art: "o"};
   }
 
   function aplicar(nome, tipo, v){
@@ -1259,23 +1331,26 @@ window.RWP = window.RWP || {};
     const ao = (f ? "à " : "ao ") + pos + " " + base, para = "para " + meu;
     const mmeu = (f ? "a minha " : "o meu ") + base;
     const cli = p.cli, cli1 = p.cli1;
+    const sem = seg === "negócio";
+    const mkt = sem ? "o seu mercado" : "o mercado de " + seg + " da sua região";
+    const conc = sem ? "os concorrentes do seu mercado" : "os concorrentes de " + seg + " da sua região";
     window.RWP = {nome: nome, seg: seg, meu: meu};
     root.classList.add("pers");
     const V = {
       h1a: nome + ", chega de fazer tudo na mão.",
       h1b: "Monte, em 21 dias, a máquina que traz " + cli + " " + para + ".",
-      lead1: "em 21 dias a gente analisa o mercado de " + seg + " da sua região, define para onde ir e aplica, junto, com a IA do seu lado. Google Meu Negócio, site, conteúdo, anúncios, funil de vendas, atendimento e retenção, tudo pensado " + para + ".",
+      lead1: "em 21 dias a gente analisa " + mkt + ", define para onde ir e aplica, junto, com a IA do seu lado. Google Meu Negócio, site, conteúdo, anúncios, funil de vendas, atendimento e retenção, tudo pensado " + para + ".",
       plead: para + ", é em " + p.ex + " que a IA devolve mais horas e traz mais " + cli + ".",
       btn1: "Quero minha máquina de " + cli,
-      t1: "Mapa de horas " + de, t4: "Raio-X dos concorrentes de " + seg, t8: "Meta de " + cli + " do trimestre", t9: "Funil de vendas: " + p.funil,
+      t1: "Mapa de horas " + de, t4: sem ? "Raio-X da concorrência" : "Raio-X dos concorrentes de " + seg, t8: "Meta de " + cli + " do trimestre", t9: "Funil de vendas: " + p.funil,
       p_h: nome + ", você não precisa de mais um curso de IA.", p_h2: "Precisa de mais " + cli + ".",
       p_cli: cli, p_no: no, c2h: "O " + cli1 + " chama e a venda esfria",
       tese: " com " + meu,
-      g1: "A IA ajuda a levantar quem é o seu " + cli1 + " ideal, quem são os concorrentes de " + seg + " da sua região, qual é a sua oferta e onde você perde vendas hoje. Você sai com o diagnóstico " + de + ".",
+      g1: "A IA ajuda a levantar quem é o seu " + cli1 + " ideal, quem são " + conc + ", qual é a sua oferta e onde você perde vendas hoje. Você sai com o diagnóstico " + de + ".",
       g2: "Meta de " + cli + " e de vendas, funil " + p.funil + ", Google Meu Negócio, site, landing page, calculadora e design. No fim, o seu Plano de Ação de Marketing de 90 dias " + para + ".",
       g3: "Conteúdo, primeira campanha de anúncios, atendimento que vira venda, retenção e uma automação. Cada passo feito " + no + ", ao meu lado.",
       e1: " " + para, e2: cli1, e3: ", com " + p.gmn, e4: "Funil de vendas desenhado, " + p.funil + ", até o pós-venda",
-      cr_ao: ao, d3: "Perfil do " + cli1 + " ideal", d4: "Os concorrentes de " + seg + " da sua região, em uma tarde",
+      cr_ao: ao, d3: "Perfil do " + cli1 + " ideal", d4: (sem ? "Os concorrentes do seu mercado" : "Os concorrentes de " + seg + " da sua região") + ", em uma tarde",
       d9: "O funil de vendas " + de, d10: "Perfil com " + p.gmn,
       pq1: "Você tem " + meu + " e faz de tudo um pouco",
       of_h: nome + ", entre na primeira turma e", of_h2: "monte o seu plano para trazer " + cli + " " + para + ".",
