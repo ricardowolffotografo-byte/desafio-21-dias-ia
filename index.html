@@ -574,6 +574,8 @@ h2{font-size:clamp(28px,4.4vw,46px)}
 .zap{background:rgba(8,12,26,.9)}
 .zap-av{background:var(--ameixa);border:1.5px solid var(--coral);color:var(--coral-luz)}
 .zap-av svg{width:22px;height:22px}
+.zap-av{overflow:hidden;padding:0}
+.zap-av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .zld{background-image:radial-gradient(700px 420px at 80% 0%,rgba(85,38,65,.85),transparent 60%),radial-gradient(600px 380px at 10% 100%,rgba(244,120,105,.14),transparent 60%)}
 .zld-seg{border-color:rgba(255,181,154,.45);background:rgba(244,120,105,.12)}
 @media (max-width:900px){
@@ -597,6 +599,20 @@ h2{font-size:clamp(28px,4.4vw,46px)}
 .ig-nota b{color:var(--creme)}
 @media(max-width:900px){.ig-grid{grid-template-columns:1fr}}
 
+/* rodape */
+footer{padding:48px 0 96px}
+footer .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;align-items:start;justify-content:initial}
+footer h4{margin:0 0 12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-luz);font-weight:700}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer a{color:var(--creme)}
+footer a:hover{color:var(--coral-luz)}
+footer .assin{margin-bottom:14px}
+.foot-emp{margin:0;line-height:1.65;font-size:14px}
+.foot-emp b{color:var(--creme)}
+footer .foot-legal{display:block;margin-top:34px;padding-top:24px;border-top:1px solid var(--linha);font-size:12.5px;line-height:1.65;color:var(--cinza)}
+.foot-legal p{margin:0 0 10px;max-width:880px}
+.foot-copy{margin-top:16px!important;color:var(--cinza-nevoa)}
+@media(max-width:800px){footer .foot-grid{grid-template-columns:1fr;gap:28px}}
 /* ===== IMAGENS DE FUNDO (opcionais) =====
    Coloque os arquivos na pasta img/. Se um arquivo não existir, a seção
    continua com o degradê do design system, sem imagem quebrada. */
@@ -628,7 +644,7 @@ h2{font-size:clamp(28px,4.4vw,46px)}
   <div class="zap-phone">
     <div class="zap-head">
       <span class="zap-back" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
-      <div class="zap-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 15C6 5 9 19 12 11s6-5 9-7"/></svg></div>
+      <div class="zap-av"><img src="data:image/webp;base64,UklGRjIFAABXRUJQVlA4ICYFAABQGwCdASpgAGAAPq1Gm0mmJCKhMrbd2MAViUAZKUYrPrx6xPPCt6/vxsE+5t8t0omzMdbNQNkOjOduzgF8Vm8MXOy6fQMQEADcfGs7csAsckJAqthQc3XO8KUujjt2LtxFsSwdfe/Z+JsKFWgBS6E0th7inH3mZvScTA+MqHERl2lv4UqqkVRKfgBXwhT34Z8YOtLANZA9MqW5zeXwZUnu7DRiQ3vd2466rY7p5Qh6JZ7WFDaVGV3gGFvtIkY3hp1vad7sYWsSKoezIKko1TkfVZK4XYZJQoiFfgqVzSKkQ1UGgAD+8NRwCnxyjHBtTxvJWjsx7rlyvwdMaevHfFftZfSfk897bQhTln7ahYA5AyCVwKl9iU5ihwtuijRPxZg67xjBJ0QGFQ31H1MQm0Qksz+p3anZKpMKnbKongQGIImSdhfWikaiCMQIpP8NXocovfyzos/4CrH4dhhGeKh5wFv0G/67JR//wY/6cWcylsYNd+J6XJh+4PvtsTErfAK/1UeEUTs4UHgUO/RDyBJKpXDoKcR2bC0XQaprRrIoPFruzYq4iFGfGYvz3Qk4AwCTsKIn+qFBjctY+gNkLY4et1HBbkQJFF6UeCkRNw+EsKQc7Vm1OUe1NRyV7PkLgugrp6AlxA0zNn2gAWxAsKru1980CuI0TyR87H6RTgMlRSpl5IGXzBr0rAscc0/BMfdpTerOVQjvdvxYfDUJoOy1qH8oW3lTRsSwHcw0SUUHlqaviTzAe9ScLE5918M7nsSEcts82VLuvM5cxQ6dxWEuQWhk/PSrk4Pa92sTPEmE0qh+5XQ3H953vR6Qpp3N5QwZVh3nmroPD15mPX6rcVvzhTKavHI08Uhmu4sG+EsCgZTLg1lqrWeyI/2PwTgzy82duFryR9MTNNlyEZf7L9rD/byXt/78BhrxL26pLk/kxpKeNv4/6Xt8VFothzgnW+hSTEB8sizxvOWc0fAn/JOvruoHsIGp6njI2O0x8EZ71EUxXeZkR4clZf0tnVmHQ3RofdUBg+wvw+LEmmn0pxpk1jEbLGeBLqQc+2SyglrLBVGo+UworIzvE0nm1J8uh9R3+JEDKeCOGkVu9H76CTFg0cWt3PO2iOC/E8UvxDE3YHyyXJlfzqVMbYNw+RnEKGSt81lLXqGYPf1rffH9sYdB292MlkorsPhyLeKgUSRqJR8mr2EK2Qm/7wdBxDkQp+4maPa8M0ZxlxCCSxGhE9c+ax1xD+KLs4FphQm7BfLtPh5cR6B7po2/afP1ksmV8tKIdyJ3LwWdziphAfaL7fd1hPA6sVIdb0OZNnIvQuOSjWkm5OTpYp/F6Vkg8DYzUSU7e4srA9dmdCEzKP66BdkKnLpN0HN6HyVI8x8SMno2j0K8RSssD6XzSm8yD6GTP7rMlX9v092rJ0JCFywMhz/UPhntMk3fLTpwUe5Mit8OpjSW4wg90Nc3dbWV4ugH15jol5h5wSmcG3Ubw7J/b4eVc6r2kubmD8MXGzRVMYrDoHIDHdTpps7t9HiR1ccgrbFE7Fp48rYVDei01tHTPjyWGZ7QnhPqDqT9L4GZ0VtFE+fIkaEeGBKK5dhV7Pt4bgu7mE0SqNjaU+WUyJZlz/xdviIYFVFEcOoNmZBAetgLAaN4099oN4t6amFMjarA8XicfWi7TiA84b3jtC6efEMF/o/Ya3H7Isdjazdhs9eEgWDd9x83ORCvOdgcRgOgGvRtDkYjuYIuObtID0In3IC9xfNz6AAA" alt="Ricardo Wolf" width="40" height="40"></div>
       <div class="zap-who"><b>Ricardo Wolf</b><span data-zap-status>online</span></div>
       <button class="zap-skip" type="button" data-zap-skip>Pular</button>
     </div>
@@ -692,7 +708,7 @@ h2{font-size:clamp(28px,4.4vw,46px)}
         <div class="chips">
           <span class="chip"><b>21</b> aulas em 21 dias</span>
           <span class="chip"><b>3</b> lives aos sábados, 10h</span>
-          <span class="chip">Acesso vitalício</span>
+          <span class="chip">Acesso por 1 ano</span>
           <span class="chip">Garantia de <b>7 dias</b></span>
           <span class="chip"><b>3 meses</b> de Compasso grátis</span>
         </div>
@@ -992,7 +1008,7 @@ h2{font-size:clamp(28px,4.4vw,46px)}
       <div class="box">
         <h3>O desafio</h3>
         <ul class="check">
-          <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span><b>15 aulas gravadas</b>, de segunda a sexta, liberadas às 7h, com acesso vitalício</span></li>
+          <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span><b>15 aulas gravadas</b>, de segunda a sexta, liberadas às 7h, com acesso por 1 ano</span></li>
           <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span><b>3 encontros ao vivo aos sábados</b>, às 10h, que cobrem 6 aulas e tiram suas dúvidas, com gravação</span></li>
           <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span><b>Grupo da turma fundadora</b> no WhatsApp</span></li>
           <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span><b>Certificado</b> de conclusão</span></li>
@@ -1109,7 +1125,7 @@ h2{font-size:clamp(28px,4.4vw,46px)}
   <div class="wrap center">
     <div class="kicker">Turma fundadora</div>
     <h2><span data-v="of_h">Entre na primeira turma e</span> <span class="hl" data-v="of_h2">monte o seu plano para trazer clientes.</span></h2>
-    <p class="lead">É a primeira turma do desafio, ao vivo. O valor original é R$997, mas a turma fundadora entra por R$297, faz os 21 dias junto comigo, fica com acesso vitalício e leva 3 meses de Compasso grátis.</p>
+    <p class="lead">É a primeira turma do desafio, ao vivo. O valor original é R$997, mas a turma fundadora entra por R$297, faz os 21 dias junto comigo, fica com acesso por 1 ano e leva 3 meses de Compasso grátis.</p>
     <div class="price-card">
       <span class="badge">Primeira aula em 11/01</span>
       <div class="de">De <s>R$997</s> por</div>
@@ -1121,7 +1137,7 @@ h2{font-size:clamp(28px,4.4vw,46px)}
         <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Instagram do seu negócio: calendário editorial, imagens com IA e roteiros de Reels</span></li>
         <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>3 meses de Compasso grátis (plano Profissional)</span></li>
         <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>5 bônus, grupo da turma e certificado</span></li>
-        <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Pagamento único, acesso vitalício</span></li>
+        <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Pagamento único, acesso por 1 ano</span></li>
         <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Seu Plano de Ação de Marketing de 90 dias<span data-v="of_pl"></span>, montado com você</span></li>
       </ul>
       <a class="btn btn-buy" href="#" data-checkout><span class="bt"><span class="b1">Quero entrar</span><span class="b2"><s>R$997</s> por R$297</span><span class="b2">ou 10x de R$35,69</span></span>
@@ -1155,7 +1171,7 @@ h2{font-size:clamp(28px,4.4vw,46px)}
       <details><summary>Vou pagar mais alguma coisa além do desafio?</summary><p>Para começar, não: o plano gratuito do Claude ou do ChatGPT já serve. O plano pago, de cerca de US$20 por mês, é opcional e recomendado para aproveitar tudo. O guia "Qual IA usar para cada tarefa" mostra quanto custa cada ferramenta antes de você decidir qualquer coisa.</p></details>
       <details><summary>O que é o Compasso e como ganho os 3 meses grátis?</summary><p>O Compasso é uma plataforma que cria o conteúdo do Instagram do seu negócio com IA. Ao entrar na turma, você recebe acesso ao plano Profissional por 3 meses, sem custo. Você recebe as instruções de acesso depois da compra. Terminado o período, o acesso acaba, a menos que você escolha assinar.</p></details>
       <details><summary>Quanto tempo vou gastar por dia?</summary><p>De segunda a sexta, a aula tem de 10 a 20 minutos. Com a aplicação, conte de 20 a 40 minutos por dia. Aos sábados, reserve de 1h a 1h30 para o encontro ao vivo.</p></details>
-      <details><summary>E se eu perder um dia?</summary><p>Tudo fica gravado e o acesso é vitalício. Você pode recuperar no fim de semana ou seguir no seu ritmo depois da turma.</p></details>
+      <details><summary>E se eu perder um dia?</summary><p>Tudo fica gravado e o acesso é de 1 ano. Você pode recuperar no fim de semana ou seguir no seu ritmo depois da turma.</p></details>
       <details><summary>Como funcionam os encontros ao vivo?</summary><p>São 3 encontros online, nos sábados 16/01, 23/01 e 30/01, às 10h, com 1h a 1h30 de duração. Cada um cobre as 2 aulas do fim de semana, com a prática feita junto e tempo para tirar dúvidas e olhar casos dos alunos. Ficam gravados para quem não puder assistir ao vivo. Aos domingos não tem aula nova.</p></details>
       <details><summary><span data-v="f_q">Serve para o meu tipo de negócio?</span></summary><p data-v="f_a">O desafio foi feito para negócios de serviço, comércio e profissionais autônomos: clínicas, escritórios, lojas, consultorias, pequenas agências. Os exemplos saem do dia a dia de quem é dono. Se você trabalha como CLT, as fases de rotina e trabalho também servem para você.</p></details>
       <details><summary>Vou ganhar dinheiro com isso?</summary><p>Não prometo faturamento, porque ele depende do seu negócio e de quanto você aplica. O que o desafio entrega é um plano de marketing, vendas e operação montado e em execução, e horas de volta. O que isso vira em lucro depende de você colocar em prática.</p></details>
@@ -1179,12 +1195,32 @@ h2{font-size:clamp(28px,4.4vw,46px)}
 </section>
 
 <footer>
-  <div class="wrap">
-    <span>Ricardo Wolf Jordão · CEO da Motriz IA Business e do Compasso</span>
-    <span>
-      <a href="https://instagram.com/ricardowolf.ia" target="_blank" rel="noopener">@ricardowolf.ia</a> ·
-      <a href="https://wa.me/5521983698500?text=Ol%C3%A1%20Ricardo%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20Desafio%2021%20Dias" target="_blank" rel="noopener">Dúvidas no WhatsApp</a>
-    </span>
+  <div class="wrap foot-grid">
+    <div class="foot-col foot-brand">
+      <div class="assin"><b>RICARDO WOLF</b><span>IA NA PRÁTICA</span></div>
+      <p class="foot-emp"><b>30.534.516 Ricardo Wolf Jordão</b><br>CNPJ 30.534.516/0001-87<br>Rua Moura Brasil, 60, 4º andar, Laranjeiras<br>Rio de Janeiro, RJ, CEP 22231-200</p>
+    </div>
+    <div class="foot-col">
+      <h4>Fale com a gente</h4>
+      <ul>
+        <li><a href="mailto:suporte@ricardowolf.com.br">suporte@ricardowolf.com.br</a></li>
+        <li><a href="https://wa.me/5521983698500?text=Ol%C3%A1%20Ricardo%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20Desafio%2021%20Dias" target="_blank" rel="noopener">WhatsApp: (21) 98369-8500</a></li>
+        <li><a href="https://instagram.com/ricardowolf.ia" target="_blank" rel="noopener">@ricardowolf.ia</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Informações</h4>
+      <ul>
+        <li><a href="termos.html">Termos de uso e compra</a></li>
+        <li><a href="privacidade.html">Política de privacidade</a></li>
+        <li><a href="#oferta">Garantia de 7 dias</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-legal">
+    <p>Os resultados e os cases citados nesta página são de projetos reais e não representam promessa ou garantia de resultado. O desempenho de cada negócio depende de mercado, aplicação e execução.</p>
+    <p>Este site não é afiliado, endossado ou patrocinado por Meta, Instagram, WhatsApp ou Google. As marcas citadas pertencem aos seus respectivos donos. O pagamento é processado pela Hotmart.</p>
+    <p class="foot-copy">© 2026 Ricardo Wolf Jordão. Todos os direitos reservados.</p>
   </div>
 </footer>
 
